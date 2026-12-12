@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Negeri Pusat Keunggulan</title>
+    <style>
+        /* CSS INTERNAL UNTUK MEMASTIKAN WEBSITE LANGSUNG RAPI */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { bg-color: #f3f4f6; color: #1f2937; line-height: 1.6; background: #f9fafb; }
+        
+        /* Navigation */
+        nav { background-color: #1e3a8a; color: white; padding: 15px 30px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; items-center: center; flex-wrap: wrap; }
+        .logo-text h1 { font-size: 1.2rem; font-weight: bold; letter-spacing: 1px; }
+        .logo-text p { font-size: 0.75rem; color: #93c5fd; }
+        .nav-links a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover { color: #93c5fd; }
+        .btn-ppdb { background-color: #eab308; color: #1e3a8a !important; padding: 8px 16px; rounded-radius: 8px; border-radius: 6px; font-weight: bold; }
+        .btn-ppdb:hover { background-color: #ca8a04; }
+
+        /* Hero Section */
+        header { background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%); color: white; text-align: center; padding: 80px 20px; }
+        .hero-container { max-width: 800px; margin: 0 auto; }
+        header h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 20px; line-height: 1.2; }
+        header h1 span { color: #facc15; }
+        header p { font-size: 1.1rem; color: #e2e8f0; margin-bottom: 40px; }
+        .hero-btns a { inline-block; padding: 12px 24px; border-radius: 8px; font-weight: bold; text-decoration: none; margin: 5px; transition: 0.3s; }
+        .btn-primary { background-color: #facc15; color: #172554; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn-primary:hover { background-color: #eab308; }
+        .btn-secondary { border: 1px solid rgba(255,255,255,0.4); color: white; background: rgba(255,255,255,0.1); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+
+        /* Profil / Sambutan */
+        .section-profil { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        .profil-card { background: white; border-radius: 16px; padding: 40px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #f3f4f6; display: flex; gap: 40px; items-center: flex-start; }
+        .kepsek-foto { text-align: center; min-width: 200px; background: #f9fafb; padding: 20px; border-radius: 12px; border: 1px solid #f1f5f9; }
+        .kepsek-avatar { width: 90px; height: 90px; background: #1e3a8a; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold; }
+        .kepsek-foto h4 { font-weight: bold; color: #1e3a8a; font-size: 1rem; }
+        .kepsek-foto p { text-size: 0.8rem; color: #6b7280; font-size: 0.85rem; }
+        .sambutan-text h2 { font-size: 1.8rem; color: #1e3a8a; margin-bottom: 10px; }
+        .line-decor { width: 60px; height: 4px; background: #eab308; margin-bottom: 20px; }
+        .sambutan-text p { color: #4b5563; margin-bottom: 15px; text-align: justify; }
+
+        /* Jurusan */
+        .section-jurusan { background: #f3f4f6; padding: 60px 20px; }
+        .jurusan-container { max-width: 1200px; margin: 0 auto; }
+        .title-center { text-align: center; margin-bottom: 50px; }
+        .title-center h2 { font-size: 2rem; color: #1e3a8a; margin-bottom: 10px; }
+        .title-center p { color: #6b7280; }
+        .grid-jurusan { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .card-jurusan { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); border: 1px solid #e5e7eb; transition: 0.3s; }
+        .card-jurusan:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .icon-box { width: 45px; height: 45px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 20px; font-size: 1.2rem; }
+        .bg-tsm { background: #fee2e2; color: #dc2626; }
+        .bg-tkj { background: #dbeafe; color: #2563eb; }
+        .bg-dkv { background: #f3e8ff; color: #9333ea; }
+        .bg-dpib { background: #d1fae5; color: #059669; }
+        .bg-atph { background: #fef3c7; color: #d97706; }
+        .card-jurusan h3 { color: #1e3a8a; margin-bottom: 10px; font-size: 1.25rem; }
+        .card-jurusan p { color: #4b5563; font-size: 0.9rem; margin-bottom: 20px; }
+        .tag-mitra { display: inline-block; font-size: 0.75rem; background: #f3f4f6; color: #374151; padding: 4px 10px; border-radius: 9999px; font-weight: 600; }
+
+        /* Responsive Layout */
+        @media (max-width: 768px) {
+            .profil-card { flex-direction: column; padding: 20px; }
+            .kepsek-foto { width: 100%; }
+            header h1 { font-size: 2rem; }
+            .nav-links { display: none; } /* Sederhana untuk mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo-text">
+                <h1>SMK NEGERI 10 MERANGIN </h1>
+                <p>Siap Kerja, Santun, Mandiri, Kreatif</p>
+            </div>
+            <div class="nav-links">
+                <a href="#">Beranda</a>
+                <a href="#profil">Profil</a>
+                <a href="#jurusan">Jurusan</a>
+                <a href="#ppdb" class="btn-ppdb">PPDB Online</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="hero-container">
+            <h1>Membentuk Generasi Unggul,<br><span>Siap Kerja & Berwawasan Global</span></h1>
+            <p>Selamat datang di portal resmi SMK Negeri. Tempat terbaik mengasah keahlian praktis standar industri, mencetak lulusan kompeten yang siap langsung diserap dunia kerja.</p>
+            <div class="hero-btns">
+                <a href="#ppdb" class="btn-primary">Daftar PPDB 2027/2028</a>
+                <a href="#jurusan" class="btn-secondary">Lihat Brosur Jurusan</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PROFIL & SAMBUTAN -->
+    <section id="profil" class="section-profil">
+        <div class="profil-card">
+            <div class="kepsek-foto">
+                <div class="kepsek-avatar">👨‍💼</div>
+                <h4> AS'AD,S.T,.M.Pd</h4>
+                <p>Kepala Sekolah</p>
+            </div>
+            <div class="sambutan-text">
+                <h2>Sambutan Kepala Sekolah</h2>
+                <div class="line-decor"></div>
+                <p>Puji syukur kita panjatkan kehadirat Tuhan Yang Maha Esa atas terwujudnya website resmi SMK ini. Di era transformasi digital dan industri modern, website ini hadir sebagai wajah utama penyedia informasi akademis serta jembatan interaksi kuat antara sekolah, orang tua, alumni, dan para mitra dunia usaha/dunia industri.</p>
+                <p>Kami terus berkomitmen menghadirkan kurikulum yang selaras (link & match) dengan kebutuhan industri nyata demi menghasilkan lulusan berkarakter tangguh, mandiri, dan berkeahlian kompetitif tinggi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- KOMPETENSI KEAHLIAN / JURUSAN -->
+    <section id="jurusan" class="section-jurusan">
+        <div class="jurusan-container">
+            <div class="title-center">
+                <h2>5 Kompetensi Keahlian Unggulan</h2>
+                <p>Pilih program keahlian masa depanmu sesuai minat dan tuntutan pasar industri global saat ini.</p>
+            </div>
+            
+            <div class="grid-jurusan">
+                <!-- TSM -->
+                <div class="card-jurusan">
+                    <div class="icon-box bg-tsm">🏍️</div>
+                    <h3>Teknik Sepeda Motor (TSM)</h3>
+                    <p>Menguasai teknologi perawatan, kelistrikan, dan diagnosis kerusakan roda dua konvensional hingga sistem injeksi digital terkini.</p>
+                    <span class="tag-mitra">🤝 Mitra: Astra Honda</span>
+                </div>
+                <!-- TKJ -->
+                <div class="card-jurusan">
+                    <div class="icon-box bg-tkj">💻</div>
+                    <h3>Teknik Komputer & Jaringan (TKJ)</h3>
+                    <p>Fokus mendalami infrastruktur jaringan komputer, instalasi server, administrasi jaringan nirkabel, keamanan siber, dan cloud computing.</p>
+                    <span class="tag-mitra">🤝 Mitra: Mikrotik Academy</span>
+                </div>
+                <!-- DKV -->
+                <div class="card-jurusan">
+                    <div class="icon-box bg-dkv">🎨</div>
+                    <h3>Desain Komunikasi Visual (DKV)</h3>
+                    <p>Eksplorasi kreativitas desain grafis, ilustrasi digital, videografi, fotografi studio, branding korporat, hingga konten kreator media sosial.</p>
+                    <span class="tag-mitra">🤝 Mitra: Agensi Kreatif</span>
+                </div>
+                <!-- DPIB -->
+                <div class="card-jurusan">
+                    <div class="icon-box bg-dpib">📐</div>
+                    <h3>Desain Pemodelan & Inf. Bangunan</h3>
+                    <p>Belajar perencanaan arsitektur, gambar kerja digital (AutoCAD/SketchUp), penyusunan RAB, serta pemodelan konstruksi berbasis digital.</p>
+                    <span class="tag-mitra">🤝 Mitra: Kontraktor Nasional</span>
+                </div>
+                <!-- ATPH -->
+                <div class="card-jurusan">
+                    <div class="icon-box bg-atph">🌱</div>
+                    <h3>Agribisnis Tanaman (ATPH)</h3>
